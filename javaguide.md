@@ -1345,8 +1345,11 @@ Do not override `Object.finalize`. Finalization support is
 
 #### 7.1.1 General form
 
-Both Markdown Javadoc and Traditional Javadoc are acceptable. Markdown Javadoc
-looks like this example:
+Markdown Javadoc is preferred for new Javadoc comments, though Traditional
+Javadoc is also acceptable. Avoid mixing both styles within the same file; when
+editing an existing file, match the style already used there.
+
+Markdown Javadoc looks like this example:
 
 ```java
 /// Javadoc text is written here,

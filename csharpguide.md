@@ -66,7 +66,7 @@ Rule summary:
 
 ### Whitespace rules
 
-Developed from Google Java style.
+Developed from the [Google Java style](javaguide.md).
 
 *   A maximum of one statement per line.
 *   A maximum of one assignment per statement.
@@ -79,8 +79,9 @@ Developed from Google Java style.
 *   No space after an opening parenthesis or before a closing parenthesis.
 *   No space between a unary operator and its operand. One space between the
     operator and each operand of all other operators.
-*   Line wrapping developed from Google C++ style guidelines, with minor
-    modifications for compatibility with Microsoft's C# formatting tools:
+*   Line wrapping developed from the [Google C++ style](cppguide.md) guidelines,
+    with minor modifications for compatibility with Microsoft's C# formatting
+    tools:
     *   In general, line continuations are indented 4 spaces.
     *   Line breaks with braces (e.g. list initializers, lambdas, object
         initializers, etc) do not count as continuations.
@@ -457,8 +458,7 @@ removing items from containers while iterating. There are a couple of options:
 
 ### Argument Naming
 
-Derived from the
-[Google C++ style guide](https://google.github.io/styleguide/cppguide.html#Function_Argument_Comments).
+Derived from the [C++ style guide](cppguide.md#Function_Argument_Comments).
 
 When the meaning of a method argument is nonobvious, consider one of the
 following remedies:
@@ -474,11 +474,12 @@ following remedies:
     [Named Arguments](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/named-and-optional-arguments)
     to clarify argument meanings at the call site.
 *   For methods that have several configuration options, consider defining a
-    single class or struct to hold all the options and pass an instance of that.
-    This approach has several advantages. Options are referenced by name at the
-    call site, which clarifies their meaning. It also reduces method argument
-    count, which makes method calls easier to read and write. As an added
-    benefit, call sites don't need to be changed when another option is added.
+    single class or struct to hold all the options, and pass an instance of
+    that. This approach has several advantages. Options are referenced by name
+    at the call site, which clarifies their meaning. It also reduces method
+    argument count, which makes method calls easier to read and write. As an
+    added benefit, call sites don't need to be changed when another option is
+    added.
 
 Consider the following example:
 
@@ -571,4 +572,4 @@ are required.
 
 Tricky or complicated code blocks should have comments before them.
 
-[Google C++ style guide]: https://google.github.io/styleguide/cppguide.html#Comments
+[Google C++ style guide]: cppguide.md#Comments
