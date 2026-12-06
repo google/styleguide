@@ -3506,12 +3506,119 @@ See also
 The standard Go testing library offers a facility to [define subtests]. This
 allows flexibility in setup and cleanup, controlling parallelism, and test
 filtering. Subtests can be useful (particularly for table-driven tests), but
-using them is not mandatory. See also the
+using them is not mandatory. Their use comes with some caveats, so employ them
+when you [need their power](guide#simplicity). See also the
 [Go blog post about subtests](https://blog.golang.org/subtests).
 
-Subtests should not depend on the execution of other cases for success or
-initial state, because subtests are expected to be able to be run individually
-with using `go test -run` flags or with Bazel [test filter] expressions.
+The most common place where subtests are used is in table-driven tests, where
+the top-level control structure is clear (one loop). Even in cases where
+separate cleanup or parallelism controls are not needed, the subtest structure
+permits test filtering. However, it requires the author to
+[pick a name](#subtest-names) that is both descriptive and easy to filter. Note
+that the subtest name is not a substitute for clear failure messages. Also, a
+simple test that only has one input does not need the extra machinery of
+subtests or of table-driven tests.
+
+Avoid using a sequence of subtests as an aside in your test (the example below
+shows this). These so-called "run-on tests" don't play well with test sharding
+or filtering, and can obscure the control flow:
+
+*   If these subtests are entirely unrelated, then they belong in separate test
+    functions.
+*   If they share common setup, but different logic, they can still go in
+    separate test functions. See best practices on [test setup scope] and
+    [amortizing test setup costs].
+*   If they are in fact identical in logic but have different inputs, then they
+    are a candidate for a [table-driven test](#table-driven-tests).
+
+Like all tests, subtests must not depend on the execution of other cases for
+their success or initial state, because they are expected to be able to be run
+individually with using `go test -run` flags or with Bazel [test filter]
+expressions. Sequential steps of a single test scenario that share state belong
+in one test body without `t.Run`.
+
+<div class='badcode'></div>
+
+```go
+func TestIntegration(t *testing.T) {
+  // These steps are not independent.
+  // Wrapping them in t.Run is unnecessary and even harmful if the user
+  // employs test sharding or filtering.
+  var vm *VM
+  t.Run("Provision", func(t *testing.T) {
+    var err error
+    vm, err = virtualmachine.Provision(testLocation)
+    if err != nil {
+      // BAD: don't be lazy about failure messages.
+      // Identify function that failed and its inputs.
+      t.Fatal(err)
+    }
+  })
+  t.Run("Do", func(t *testing.T) {
+    got, err := vm.Do("this")
+    // Test the results.
+    got, err = vm.Find("that")
+    // Test the results.
+    got, err = vm.Do("this")
+    // Test the results.
+
+    // Here too, don't rely wholly on the subtest name to identify the input.
+    // Integration tests often call the same function multiple times, and
+    // good failure messages also identify the role of each call.
+  })
+  t.Run("Teardown", func(t *testing.T) {
+    // ...
+  })
+}
+```
+
+A better way to express the above test is simply to strip the `t.Run` wrappers,
+and make sure failure messages are informative.
+
+<div class='goodcode'></div>
+
+```go
+func TestIntegration(t *testing.T) {
+  vm, err := virtualmachine.Provision(testLocation)
+  if err != nil {
+    t.Fatalf("Provision(%q) failed: %v", testLocation, err)
+  }
+  got, err = vm.Do("this")
+  if err != nil {
+    t.Fatalf("Cold call to Do(%q) failed: %v", "this", err)
+  }
+  got, err = vm.Find("that")
+  if err != nil {
+    t.Fatalf("Find(%q) failed: %v", "that", err)
+  }
+  got, err = vm.Do("this")
+  if err != nil {
+    t.Fatalf("Second call to Do(%q) failed: %v", "this", err)
+  }
+  // ...
+}
+```
+
+If you need fine-grained control over cleanup or parallel execution, `t.Run` can
+be appropriate even if the subtests are not strongly related.
+
+<div class='goodcode'></div>
+
+```go
+func TestComplex(t *testing.T) {
+  expensiveSetup(t)
+  // The need for cleanup is what makes subtests useful here.
+  // If you have no shared cleanup to do, split to separate test functions
+  // and consider using sync.Once to amortize the setup cost.
+  t.Cleanup(expensiveTeardown)
+
+  t.Run("TaskA", func(t *testing.T) { /* ... */ })
+  t.Run("TaskB", func(t *testing.T) { /* ... */ })
+  t.Run("TaskC", func(t *testing.T) { /* ... */ })
+  // If Tasks A, B, and C are actually the same but on different inputs,
+  // use a table-driven test.
+}
+```
 
 [define subtests]: https://pkg.go.dev/testing#hdr-Subtests_and_Sub_benchmarks
 [test filter]: https://bazel.build/docs/user-manual#test-filter
@@ -3714,9 +3821,10 @@ More complicated logic in your test code, like complex error checking based on
 conditional differences in test setup (often based on table test input
 parameters), can be [difficult to understand](guide#maintainability) when each
 entry in a table has specialized logic based on the inputs. If test cases have
-different logic but identical setup, a sequence of [subtests](#subtests) within
-a single test function might be more readable. A test helper may also be useful
-for simplifying test setup in order to maintain the readability of a test body.
+different logic but identical setup, it's usually better to avoid the
+table-driven machinery. Instead, refactor the shared setup to a test helper and
+call it from multiple test functions. See best practices on [test setup scope]
+and [amortizing test setup costs].
 
 You can combine table-driven tests with multiple test functions. For example,
 when testing that a function's output exactly matches the expected output and
@@ -3725,6 +3833,8 @@ separate table-driven test functions is the best approach: one for normal
 non-error outputs, and one for error outputs.
 
 [GoTip #50: Disjoint Table Tests]: https://google.github.io/styleguide/go/index.html#gotip
+[test setup scope]: best-practices#t-common-setup-scope
+[amortizing test setup costs]: best-practices#t-setup-amortization
 
 <a id="table-tests-data-driven"></a>
 
