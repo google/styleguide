@@ -258,19 +258,19 @@ need to declare aliases.
 
 ```ts
 // Bad: overlong import statement of needlessly namespaced names.
-import {Item as TableviewItem, Header as TableviewHeader, Row as TableviewRow,
-  Model as TableviewModel, Renderer as TableviewRenderer} from './tableview';
+import {Item as TableViewItem, Header as TableViewHeader, Row as TableViewRow,
+  Model as TableViewModel, Renderer as TableViewRenderer} from './table_view';
 
-let item: TableviewItem|undefined;
+let item: TableViewItem|undefined;
 ```
 
 <div class='goodcode'></div>
 
 ```ts
 // Better: use the module for namespacing.
-import * as tableview from './tableview';
+import * as tableView from './table_view';
 
-let item: tableview.Item|undefined;
+let item: tableView.Item|undefined;
 ```
 
 <div class='badcode'></div>
