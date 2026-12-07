@@ -3583,7 +3583,7 @@ func TestIntegration(t *testing.T) {
   if err != nil {
     t.Fatalf("Provision(%q) failed: %v", testLocation, err)
   }
-  got, err = vm.Do("this")
+  got, err := vm.Do("this")
   if err != nil {
     t.Fatalf("Cold call to Do(%q) failed: %v", "this", err)
   }
