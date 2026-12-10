@@ -4873,6 +4873,9 @@ aspect of the formatting rules, and some of the rules may take some getting used
 to, but it is important that all project contributors follow the style rules so
 that they can all read and understand everyone's code easily.
 
+Formatting produced by `clang-format` using Google style is acceptable even
+where it deviates slightly from these rules.
+
 To help you format code correctly, we've created a
 [settings file for emacs](https://raw.githubusercontent.com/google/styleguide/gh-pages/google-c-style.el).
 
@@ -4928,6 +4931,8 @@ A line may exceed 80 characters if it is
 *   a [header guard.](#The__define_Guard)
 
 *   a using-declaration.
+
+*   formatted that way by `clang-format` using Google style.
 
 <a id="Non-ASCII_Characters"></a>
 
