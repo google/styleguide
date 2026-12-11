@@ -1125,6 +1125,14 @@ Best practices for documentation comments:
 
 *   Clearly document invariants for unsafe functions and traits.
 
+*   Lifetime parameters normally need no documentation:
+    [descriptive names](#lifetimes) and the signature are enough, and restating
+    the signature in prose is noise. Document them only when the lifetimes
+    encode a contract that the signature alone does not explain, for example
+    what the separate `'scope` and `'env` lifetimes of
+    [`std::thread::scope`](https://doc.rust-lang.org/std/thread/fn.scope.html#lifetimes)
+    each stand for. In that rare case, explain it under a `# Lifetimes` heading.
+
 *   Use capitalization and punctuation.
 
 *   Don't explain the basics of the programming language. For example, don’t do
