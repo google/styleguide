@@ -801,7 +801,7 @@ Parent: `data` (or any child element)
 Indicates the language of the rest of the properties in this object. This
 property mimics HTML's `lang` property and XML's `xml:lang` properties. The
 value should be a language value as defined in
-[BCP 47](https://www.rfc-editor.org/rfc/bcp/bcp47.txt). If a single JSON object
+[BCP 47](https://www.rfc-editor.org/info/bcp47/). If a single JSON object
 contains data in multiple languages, the service is responsible for developing
 and documenting an appropriate location for the `lang` property.
 
