@@ -1832,7 +1832,7 @@ figure out exactly which overload is being called.
 
 You may write a function that takes a `const std::string&` and overload it with
 another that takes `const char*`. However, in this case consider
-<code>std::string_view </code> instead.
+`std::string_view` instead.
 
 <div class='neutralcode'></div>
 
@@ -4342,7 +4342,7 @@ different values. For example:
 ```cpp
 template <int kMaxAttempts>
 class ExponentialBackoff final {
-  static constexpr absl::string_view kLogTag = "exponential backoff";
+  static constexpr std::string_view kLogTag = "exponential backoff";
   ...
 };
 ```
@@ -4355,10 +4355,10 @@ For example:
 <div class='goodcode'></div>
 
 ```cpp
-void ComputeFoo(absl::string_view suffix) {
+void ComputeFoo(std::string_view suffix) {
   // Either of these is acceptable.
-  const absl::string_view kPrefix = "prefix";
-  const absl::string_view prefix = "prefix";
+  const std::string_view kPrefix = "prefix";
+  const std::string_view prefix = "prefix";
   ...
 }
 ```
@@ -4366,7 +4366,7 @@ void ComputeFoo(absl::string_view suffix) {
 <div class='badcode'></div>
 
 ```cpp
-void ComputeFoo(absl::string_view suffix) {
+void ComputeFoo(std::string_view suffix) {
   // Bad - different invocations of ComputeFoo give kCombined different values.
   const std::string kCombined = absl::StrCat(kPrefix, suffix);
   ...
@@ -4648,7 +4648,7 @@ Here is an example:
 //    std::unique_ptr<Iterator> iter = table->NewIterator();
 //    iter->Seek(start_word);
 //    return iter;
-std::unique_ptr<Iterator> GetIterator(absl::string_view start_word) const;
+std::unique_ptr<Iterator> GetIterator(std::string_view start_word) const;
 ```
 
 However, do not be unnecessarily verbose or state the completely obvious.
