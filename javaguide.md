@@ -1382,14 +1382,14 @@ single line. Note that this only applies when there are no block tags such as
 
 #### 7.1.2 Paragraphs
 
+With Markdown Javadoc, paragraphs are separated as usual for Markdown, by a line
+that is blank apart from the leading `///`. No `<p>` is needed.
+
 With Traditional Javadoc, one blank line—that is, a line containing only the
 aligned leading asterisk (`*`)—appears between paragraphs, and before the group
 of block tags if present. Each paragraph except the first has `<p>` immediately
 before the first word, with no space after it. HTML tags for other block-level
 elements, such as `<ul>` or `<table>`, are *not* preceded with `<p>`.
-
-With Markdown Javadoc, paragraphs are separated as usual for Markdown, by a line
-that is blank apart from the leading `///`. No `<p>` is needed.
 
 <a id="s7.1.3-javadoc-at-clauses"></a> <!-- historical link -->
 
@@ -1400,9 +1400,9 @@ that is blank apart from the leading `///`. No `<p>` is needed.
 Any of the standard "block tags" that are used appear in the order `@param`,
 `@return`, `@throws`, `@deprecated`, and these four types never appear with an
 empty description. When a block tag doesn't fit on a single line, continuation
-lines are indented four (or more) spaces from the position of the `@` for
-Traditional Javadoc, and exactly two spaces for Markdown Javadoc. (A four-space
-indentation in Markdown is interpreted as an indented code block in some
+lines are indented exactly two spaces from the position of the `@` for Markdown
+Javadoc, and four (or more) spaces for Traditional Javadoc. (A four-space
+indentation in Markdown would be interpreted as an indented code block in some
 contexts.)
 
 <a id="s7.2-summary-fragment"></a>
