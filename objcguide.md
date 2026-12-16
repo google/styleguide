@@ -1284,7 +1284,8 @@ C/C++ headers include other C/C++ headers using `#include`. Using `#import` on
 C/C++ headers prevents future inclusions using `#include` and could result in
 unintended compilation behavior.
 
-C/C++ headers should provide their own `#define` guard.
+C/C++ headers should provide their own `#define`
+[guard](cppguide.md#The__define_Guard).
 
 <a id="Order_of_Includes"></a>
 
