@@ -3832,6 +3832,26 @@ const x = new Set<string>();             // Preferred when local
 export const y: Set<string> = new Set(); // Annotation required for exports
 ```
 
+Keep explicit right-hand generic type arguments when constructor or factory
+arguments prevent TypeScript from inferring the annotated type from context.
+TypeScript infers type arguments from call arguments before falling back to the
+declared type annotation. Passing `null`, `[]`, a narrower union member, or
+mixed-type entries can narrow an invariant generic type or break overload
+resolution.
+
+<div class='goodcode'></div>
+
+```ts
+// Good: Explicit right-hand type arguments are required for compilation.
+export const selectedId: BehaviorSubject<string|null> =
+    new BehaviorSubject<string|null>(null);
+export const items: BehaviorSubject<Item[]> = new BehaviorSubject<Item[]>([]);
+export const labels: Map<KeyA|KeyB, string> = new Map<KeyA|KeyB, string>([
+  [KeyA.ONE, 'one'],
+  [KeyB.TWO, 'two'],
+]);
+```
+
 For more complex expressions, type annotations can help with readability of the
 program:
 
