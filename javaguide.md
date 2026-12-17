@@ -1386,8 +1386,8 @@ With Markdown Javadoc, paragraphs are separated as usual for Markdown, by a line
 that is blank apart from the leading `///`. No `<p>` is needed.
 
 With Traditional Javadoc, one blank line—that is, a line containing only the
-aligned leading asterisk (`*`)—appears between paragraphs, and before the group
-of block tags if present. Each paragraph except the first has `<p>` immediately
+aligned leading asterisk (`*`), with no trailing whitespace—appears between
+paragraphs, and before the group of block tags if present. Each paragraph except the first has `<p>` immediately
 before the first word, with no space after it. HTML tags for other block-level
 elements, such as `<ul>` or `<table>`, are *not* preceded with `<p>`.
 
