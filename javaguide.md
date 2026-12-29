@@ -1345,9 +1345,10 @@ Do not override `Object.finalize`. Finalization support is
 
 #### 7.1.1 General form
 
-Markdown Javadoc is preferred for new Javadoc comments, though Traditional
-Javadoc is also acceptable. Avoid mixing both styles within the same file; when
-editing an existing file, match the style already used there.
+Markdown Javadoc (`///`) is strongly preferred over Traditional Javadoc
+(`/** ... */`). Use Markdown Javadoc for all new Javadoc comments, and prefer
+converting existing Traditional Javadoc comments rather than adding new ones.
+Avoid mixing both styles within the same file.
 
 Markdown Javadoc looks like this example:
 
@@ -1357,7 +1358,8 @@ Markdown Javadoc looks like this example:
 public int method(String p1) { ... }
 ```
 
-The *basic* formatting of Traditional Javadoc blocks is as seen in this example:
+Third party files and some legacy files may still use Traditional Javadoc, whose
+*basic* formatting is as seen in this example:
 
 ```java
 /**
