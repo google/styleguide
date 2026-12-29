@@ -205,6 +205,8 @@ Additional considerations:
 *   If you decide to use submodules, follow the
     [expected file structure](#structure).
 
+*   Prefer splitting tests out from the primary source in a separate test file.
+
 Larger crates are allowed when
 [trait impl coherence rules](https://smallcultfollowing.com/babysteps/blog/2015/01/14/little-orphan-impls/)
 force multiple types and traits to be included in one library, or if you're
