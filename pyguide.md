@@ -96,7 +96,7 @@ def do_PUT(self):  # WSGI name, so pylint: disable=invalid-name
   ...
 ```
 
-`pylint` warnings are each identified by symbolic name (`empty-docstring`)
+`pylint` warnings are each identified by symbolic name (`empty-docstring`).
 Google-specific warnings start with `g-`.
 
 If the reason for the suppression is not clear from the symbolic name, add an
@@ -1698,8 +1698,8 @@ Yes: bridgekeeper.answer(
 
      if (
          config is None
-         or 'editor.language' not in config
-         or config['editor.language'].use_spaces is False
+         or language == 'makefile'
+         or not config.get('editor.use_spaces', True)
      ):
        use_tabs()
 ```
@@ -1713,8 +1713,8 @@ No: bridgekeeper.answer(name="Arthur", quest=questlib.find(
     answer = a_long_line().of_chained_methods().that_eventually_provides(
         ).an_answer()
 
-    if (config is None or 'editor.language' not in config or config[
-        'editor.language'].use_spaces is False):
+    if (config is None or language == 'makefile' or not config.get(
+        'editor.use_spaces', True)):
       use_tabs()
 
 ```
@@ -2155,7 +2155,7 @@ Typical usage example:
 Test modules do not require module level docstrings. Class docstrings are not
 required on subclasses of `unittest.TestCase` and method docstrings are not
 required on `test_` methods in subclasses of `unittest.TestCase`. A docstring
-that only repeats class or method name should be omitted.
+that only repeats the class or method name should be omitted.
 
 Docstrings should be included when they provide additional information, for
 example, providing specifics on how the test should be run or explaining an
@@ -3151,7 +3151,7 @@ Always use a `.py` filename extension. Never use dashes.
 
     Please be mindful not to abuse single-character naming. Generally speaking,
     descriptiveness should be proportional to the name's scope of visibility.
-    For example, `i` might be a fine name for 5-line code block but within
+    For example, `i` might be a fine name for a 5-line code block but within
     multiple nested scopes, it is likely too vague.
 
 -   dashes (`-`) in any package/module name
@@ -3314,9 +3314,6 @@ containing `exec "$0.py" "$@"`.
 
 </table>
 
-<a id="s3.17-main"></a>
-<a id="317-main"></a>
-
 <a id="math-notation"></a>
 
 #### 3.16.5 Mathematical Notation
@@ -3328,13 +3325,16 @@ reference paper or algorithm.
 When using names based on established notation:
 
 1.  Cite the source of all naming conventions, preferably with a hyperlink to
-    academic resource itself, in a comment or docstring. If the source is not
-    accessible, clearly document the naming conventions.
+    the academic resource itself, in a comment or docstring. If the source is
+    not accessible, clearly document the naming conventions.
 2.  Prefer PEP 8-compliant `descriptive_names` for public APIs, which are much
     more likely to be encountered out of context.
 3.  Use a narrowly-scoped `pylint: disable=invalid-name` directive to silence
     warnings. For just a few variables, use the directive as an endline comment
     for each one; for more, apply the directive at the beginning of a block.
+
+<a id="s3.17-main"></a>
+<a id="317-main"></a>
 
 <a id="main"></a>
 

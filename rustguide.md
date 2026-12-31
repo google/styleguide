@@ -1053,9 +1053,8 @@ Exceptions:
 *   It is fine to use anonymous lifetimes (`'_`) where they work.
 *   Single-character lifetimes are okay when they are simply expressing the
     relationship between a method’s input and output, or needed for a local
-    higher-ranked lifetime bounds (`for<'a>`). Up to two such local lifetimes
-    are fine, if more are needed, we strongly advise you to use descriptive
-    names.
+    higher-ranked lifetime bound (`for<'a>`). Up to two such local lifetimes are
+    fine, if more are needed, we strongly advise you to use descriptive names.
 
 <a id="generic-parameters"></a>
 
@@ -1490,7 +1489,7 @@ be valid, use pattern matching to prove correctness to the compiler.
 <div class='goodcode'></div>
 
 ```rust
-// Good: The match arm proves to the compiler that `x` is `Some`.
+// Good: The match arm proves to the compiler that `option` is `Some`.
 // A panic is obviously not possible.
 if let Some(value) = option {
     use_value(value);

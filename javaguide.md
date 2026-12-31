@@ -573,7 +573,7 @@ following places **only**.
 
     *   `@SomeAnnotation({a, b})` (no space is used)
     *   `String[][] x = {{"foo"}};` (no space is required between `{{`, by item
-        10 below)
+        9 below)
 
 4.  On both sides of any binary or ternary operator. This also applies to the
     following "operator-like" symbols:
